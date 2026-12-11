@@ -13,10 +13,22 @@ pipeline {
     post {
         success {
             echo 'Build completed successfully!'
+
+            emailext(
+                subject: "SUCCESS: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: "Your Jenkins pipeline completed successfully.\n\nJob: ${env.JOB_NAME}\nBuild: ${env.BUILD_NUMBER}\nBuild URL: ${env.BUILD_URL}",
+                to: 'abbastharik@gmail.com'
+            )
         }
+
         failure {
             echo 'Build failed!'
+
+            emailext(
+                subject: "FAILURE: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: "Your Jenkins pipeline failed.\n\nJob: ${env.JOB_NAME}\nBuild: ${env.BUILD_NUMBER}\nBuild URL: ${env.BUILD_URL}",
+                to: 'abbastharik@gmail.com'
+            )
         }
     }
 }
-// Automatic build test
