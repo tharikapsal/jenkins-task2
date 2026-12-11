@@ -19,4 +19,4 @@ pipeline {
         }
     }
 }
-# Automatic build test
+// Automatic build test
